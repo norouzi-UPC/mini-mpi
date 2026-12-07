@@ -13,9 +13,7 @@ from gram_schmidt import orthonormalize
 # Makes 4 test vectors. Each rank only makes its own piece of them.
 def make_test_vectors(comm):
     rank = comm.Get_rank()
-    # Each rank picks its own random local size between 50 and 200, so the
-    # pieces have different sizes and no rank knows the sizes of the others.
-    # The seed depends on the rank so every rank gets a different size.
+    # Seed by rank to get a reproducible local size from 50 to 199.
     rng = np.random.default_rng(100 + rank)
     n_local = int(rng.integers(50, 200))
 
