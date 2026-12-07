@@ -12,8 +12,7 @@ from mpi4py import MPI
 # pieces together, so every rank gets the full dot product (like the
 # dot product example in the lecture).
 def dist_dot(comm, u, v):
-    # Allreduce (uppercase) needs NumPy arrays, so the number goes in a
-    # 1-element array.
+    # Store the local dot product in a one-element array for Allreduce.
     local_dot = np.array([np.dot(u, v)], dtype=np.float64)
     total = np.zeros(1, dtype=np.float64)
     comm.Allreduce(local_dot, total, op=MPI.SUM)
